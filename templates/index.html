@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scanner de Ports TCP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛰️ Scanner de Ports TCP</h1>
+            <p class="subtitle">Scan temps réel · détection de bannières · export CSV/PDF</p>
+        </header>
+
+        <form id="scan-form" class="card">
+            <div class="field full">
+                <label for="host">Hôte / Adresse IP cible</label>
+                <input type="text" id="host" placeholder="ex : 127.0.0.1 ou scanme.nmap.org" value="127.0.0.1" required>
+            </div>
+
+            <div class="grid">
+                <div class="field">
+                    <label for="port_start">Port de début</label>
+                    <input type="number" id="port_start" min="1" max="65535" value="1">
+                </div>
+                <div class="field">
+                    <label for="port_end">Port de fin</label>
+                    <input type="number" id="port_end" min="1" max="65535" value="1024">
+                </div>
+                <div class="field">
+                    <label for="threads">Threads</label>
+                    <input type="number" id="threads" min="1" max="500" value="100">
+                </div>
+                <div class="field">
+                    <label for="timeout">Timeout (s)</label>
+                    <input type="number" id="timeout" min="0.1" max="5" step="0.1" value="1.0">
+                </div>
+            </div>
+
+            <label class="checkbox">
+                <input type="checkbox" id="grab" checked>
+                Détecter les bannières de service (versions logicielles)
+            </label>
+
+            <div class="actions">
+                <button type="submit" id="scan-btn">Lancer le scan</button>
+                <button type="button" id="stop-btn" class="secondary hidden">Arrêter</button>
+            </div>
+        </form>
+
+        <!-- Barre de progression temps réel -->
+        <div id="progress-card" class="card hidden">
+            <div class="progress-info">
+                <span id="progress-label">Initialisation...</span>
+                <span id="progress-count" class="meta"></span>
+            </div>
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <div id="status" class="status hidden"></div>
+
+        <div id="results" class="card results hidden">
+            <div class="results-header">
+                <h2>Résultats</h2>
+                <div class="export-buttons">
+                    <button type="button" id="csv-btn" class="export">⬇ CSV</button>
+                    <button type="button" id="pdf-btn" class="export">⬇ PDF</button>
+                </div>
+            </div>
+            <span id="meta" class="meta"></span>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>Port</th><th>État</th><th>Service</th><th>Bannière</th></tr>
+                    </thead>
+                    <tbody id="results-body"></tbody>
+                </table>
+            </div>
+            <p id="no-ports" class="no-ports hidden">Aucun port ouvert détecté dans cette plage.</p>
+        </div>
+
+        <footer>
+            <p>⚠️ N'utilisez cet outil que sur des systèmes que vous êtes autorisé à scanner.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

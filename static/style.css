@@ -1,0 +1,155 @@
+:root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --border: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-hover: #0ea5e9;
+    --green: #4ade80;
+    --red: #f87171;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 2rem 1rem;
+}
+
+.container { max-width: 900px; margin: 0 auto; }
+
+header { text-align: center; margin-bottom: 2rem; }
+header h1 { font-size: 2rem; margin-bottom: 0.25rem; }
+.subtitle { color: var(--muted); }
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.field { display: flex; flex-direction: column; margin-bottom: 1rem; }
+.field.full { width: 100%; }
+.field label { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.35rem; }
+
+input[type="text"], input[type="number"] {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 0.65rem 0.75rem;
+    font-size: 0.95rem;
+    transition: border-color 0.15s;
+    width: 100%;
+}
+input:focus { outline: none; border-color: var(--accent); }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin: 0.5rem 0 1rem;
+    cursor: pointer;
+}
+.checkbox input { width: auto; }
+
+.actions { display: flex; gap: 0.75rem; }
+
+button {
+    flex: 1;
+    background: var(--accent);
+    color: #04293a;
+    border: none;
+    border-radius: 8px;
+    padding: 0.8rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, opacity 0.15s;
+}
+button:hover { background: var(--accent-hover); }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+button.secondary { background: var(--red); color: #fff; flex: 0 0 auto; padding: 0.8rem 1.2rem; }
+button.secondary:hover { background: #ef4444; }
+
+/* Barre de progression */
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.6rem;
+    font-size: 0.9rem;
+}
+.progress-bar {
+    width: 100%;
+    height: 14px;
+    background: var(--bg);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    transition: width 0.2s ease;
+}
+
+.status {
+    text-align: center;
+    padding: 1rem;
+    border-radius: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    margin-bottom: 1.5rem;
+}
+.status.error { border-color: var(--red); color: var(--red); }
+
+.results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+.export-buttons { display: flex; gap: 0.5rem; }
+button.export {
+    flex: 0 0 auto;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 0.45rem 0.9rem;
+    font-size: 0.85rem;
+}
+button.export:hover { background: var(--accent); color: #04293a; }
+
+.meta { color: var(--muted); font-size: 0.85rem; display: block; margin-bottom: 1rem; }
+
+.table-wrapper { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+td .open { color: var(--green); font-weight: 600; white-space: nowrap; }
+td .banner { color: var(--muted); font-family: 'Consolas', monospace; font-size: 0.8rem; word-break: break-word; }
+.no-ports { color: var(--muted); text-align: center; padding: 1rem; }
+
+footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 1rem; }
+
+.hidden { display: none; }
+
+@keyframes flash { from { background: rgba(56, 189, 248, 0.15); } to { background: transparent; } }
+tr.new-row { animation: flash 1s ease; }
